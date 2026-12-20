@@ -1,11 +1,16 @@
-const version = '3adc68cd78e4919d'
+const version = 'ac50198d966b7439'
 const files = ["index.html","open.js","workout.bin","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"]
 const prefix = 'workout-log:' + self.registration.scope + ':'
 const cacheName = prefix + version
 const index = new URL('index.html', self.registration.scope).href
 const assets = new Set(files.map(file => new URL(file, self.registration.scope).href))
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([...assets])))
+  // Refresh stable filenames (including workout.bin) when upgrading an installed app.
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName)
+    await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })))
+    await self.skipWaiting()
+  })())
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

@@ -3,6 +3,16 @@ const form = document.querySelector('form')
 const input = document.querySelector('#access')
 const entry = 'workout-link:' + new URL('./', location.href).pathname
 const format = /^[A-Za-z0-9_-]{43}$/
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+function applyShellMode() {
+  let mode
+  try { mode = localStorage.getItem('workout-mode') } catch {}
+  const dark = mode === 'dark' || (mode !== 'light' && systemDark.matches)
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#151418' : '#fffcf9'
+}
+applyShellMode()
+systemDark.addEventListener('change', applyShellMode)
 
 function ask(message) {
   notice.textContent = message
@@ -44,6 +54,7 @@ async function openLog(fragment) {
     style.textContent = app.css
     document.head.append(style)
     await import(source)
+    systemDark.removeEventListener('change', applyShellMode)
     document.querySelector('#shell-style').remove()
   } catch {
     ask('Unable to start the log. Open the original link in Safari and try again.')

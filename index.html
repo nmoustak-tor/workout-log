@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex,nofollow,noarchive">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#fffaf6">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffcf9">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Workout Log">
@@ -15,15 +16,20 @@
     <link rel="apple-touch-icon" href="./icon-180.png">
     <title>Workout Log</title>
     <style id="shell-style">
-      body { background:#fffcf9; color:#471d2b; margin:0; font:16px/1.5 system-ui,sans-serif }
+      :root { color-scheme:light; --bg:#fffcf9; --text:#471d2b; --sub:#6a575e; --action:#471d2b; --surface:#fff }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) { color-scheme:dark; --bg:#151418; --text:#ffefe9; --sub:#cebebb; --action:#ffa586; --surface:#291f24 }
+      }
+      :root[data-theme="dark"] { color-scheme:dark; --bg:#151418; --text:#ffefe9; --sub:#cebebb; --action:#ffa586; --surface:#291f24 }
+      body { background:var(--bg); color:var(--text); margin:0; font:16px/1.5 system-ui,sans-serif }
       main { width:min(84%,360px); margin: max(12vh,70px) auto }
       img { width:62px; border-radius:16px }
       h1 { font-size:34px; line-height:1.12; letter-spacing:-1.5px; margin:24px 0 8px }
-      p { margin:0 0 24px; color:#6a575e }
+      p { margin:0 0 24px; color:var(--sub) }
       label { font-weight:600; font-size:15px }
       input,button { font:inherit; display:block; box-sizing:border-box; width:100%; padding:13px 16px; margin:8px 0 14px; border-radius:14px }
-      input { border:1px solid #cbaca2; color:#2c1c23 }
-      button { border:0; font-weight:650; background:#471d2b; color:white; cursor:pointer }
+      input { border:1px solid var(--sub); color:var(--text); background:var(--surface) }
+      button { border:0; font-weight:650; background:var(--action); color:var(--bg); cursor:pointer }
       [hidden] { display:none }
     </style>
     <script type="module" src="./open.js"></script>
