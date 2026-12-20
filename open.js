@@ -45,7 +45,7 @@ async function openLog(fragment) {
 
   // Remember a valid link on this device. Never send the fragment to the server.
   try { localStorage.setItem(entry, fragment) } catch { /* The app handles storage errors. */ }
-  if (!location.hash) history.replaceState(null, '', '#' + fragment)
+  if (location.hash !== '#' + fragment) history.replaceState(null, '', '#' + fragment)
   input.value = ''
   document.title = app.title
   const source = URL.createObjectURL(new Blob([app.js], { type: 'text/javascript' }))
