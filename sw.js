@@ -1,4 +1,4 @@
-const version = 'ac50198d966b7439'
+const version = '4b8f6c36dcd6bd3d'
 const files = ["index.html","open.js","workout.bin","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"]
 const prefix = 'workout-log:' + self.registration.scope + ':'
 const cacheName = prefix + version
